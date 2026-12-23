@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal SIM-HUMAS &amp; PPDB Online - SMP Negeri 1 Plampang</title>
+  <style>
+    :root {
+      --primary: #0f4c3a;
+      --primary-dark: #0a3629;
+      --primary-light: #176b52;
+      --primary-soft: #ecfdf5;
+      --gold: #d4af37;
+      --gold-dark: #b08d1e;
+      --gold-soft: #fef9e7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 18px -2px rgba(15, 76, 58, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 28px -4px rgba(15, 76, 58, 0.14);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: 0.95rem; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Utilities */
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-muted { color: var(--text-muted); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .w-full { width: 100%; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+
+    /* Grid */
+    .grid { display: grid; gap: 1.25rem; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: #f6e29c; margin-top: 0.15rem; }
+    .nav-bar {
+      background: var(--primary-dark);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.4rem 1rem;
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.95rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.87rem;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .nav-btn svg { width: 16px; height: 16px; }
+    .nav-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .nav-btn.active { background: var(--gold); color: #0a3629; font-weight: 800; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--gold); color: #0a3629; font-weight: 700; }
+    .btn-gold:hover { background: var(--gold-dark); color: #fff; }
+    .btn-outline { background: #fff; border-color: #cbd5e1; color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { background: #d1fae5; }
+    .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.8rem; }
+
+    /* Cards & Hero */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 2rem 1.75rem;
+      border-radius: var(--radius);
+      border-bottom: 4px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+    .hero h1 { font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.6rem; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-title h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title h2::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 3px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-green { background: var(--primary-soft); color: var(--primary); }
+    .badge-gold { background: var(--gold-soft); color: #8a6d15; border: 1px solid #f0dc98; }
+    .badge-slate { background: #f1f5f9; color: #334155; }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Forms */
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
+    .form-label { font-size: 0.85rem; font-weight: 600; color: #1e293b; }
+    .form-label .req { color: var(--danger); }
+    .form-control {
+      width: 100%;
+      padding: 0.58rem 0.78rem;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 58, 0.14);
+    }
+    textarea.form-control { min-height: 95px; resize: vertical; }
+
+    /* Table */
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.86rem; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--primary-dark); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+
+    /* Step cards */
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Official Letter / Print Sheet */
+    .print-sheet {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .kop-surat {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 3px double #0f4c3a;
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .kop-text { flex: 1; text-align: center; }
+    .kop-text .instansi { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; color: var(--text); }
+    .kop-text .sekolah { font-size: 1.35rem; font-weight: 800; color: var(--primary); letter-spacing: 0.02em; }
+    .kop-text .alamat { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    .reg-box {
+      background: var(--gold-soft);
+      border: 2px dashed var(--gold-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+    .reg-code { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.08em; }
+
+    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; min-width: 0; }
+    .data-table td { border: 1px solid #cbd5e1; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+    .data-table td.lbl { width: 34%; background: #f8fafc; font-weight: 600; color: #1e293b; }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+    .sign-space { height: 64px; }
+
+    /* News Thumb */
+    .news-thumb {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      display: block;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28);
+    }
+    .modal-sm { max-width: 440px; }
+    .modal-header {
+      padding: 0.95rem 1.25rem;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .modal-header h3 { font-size: 1.05rem; font-weight: 700; }
+    .modal-body { padding: 1.25rem; overflow-y: auto; }
+    .modal-footer {
+      padding: 0.85rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Subtabs */
+    .subtabs { display: flex; gap: 0.4rem; flex-wrap: wrap; border-bottom: 2px solid var(--border); margin-bottom: 1.25rem; padding-bottom: 0.5rem; }
+    .subtab-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .subtab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Toast */
+    .toast-wrap { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 200; display: flex; flex-direction: column; gap: 0.5rem; }
+    .toast {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.87rem;
+      font-weight: 500;
+    }
+    .toast.error { background: #7f1d1d; border-left-color: #ef4444; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      border-top: 4px solid var(--gold);
+      padding: 1.75rem 1rem 1.25rem;
+    }
+
+    /* ================= PRINT MEDIA ================= */
+    #printOnlyArea { display: none; }
+    @media print {
+      body { background: #fff !important; }
+      #appShell, .modal-backdrop, .toast-wrap, .no-print { display: none !important; }
+      #printOnlyArea { display: block !important; width: 100%; }
+      .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
+      @page { size: A4 portrait; margin: 1.5cm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap no-print"></div>
+
+  <!-- Dedicated Print Area (diisi otomatis saat tombol cetak ditekan) -->
+  <div id="printOnlyArea"></div>
+
+  <!-- Main App Shell -->
+  <div id="appShell">
+    <header class="site-header">
+      <div class="header-top">
+        <div class="brand">
+          <div id="headerLogo"></div>
+          <div>
+            <div class="brand-title">SMP Negeri 1 Plampang</div>
+            <div class="brand-sub">Portal SIM-HUMAS &amp; PPDB Online • Kec. Plampang, Kab. Sumbawa, NTB</div>
+          </div>
+        </div>
+        <div class="badge badge-gold">TA 2026/2027</div>
+      </div>
+      <nav class="nav-bar">
+        <div class="nav-inner" id="mainNav">
+          <button class="nav-btn active" data-tab="beranda" onclick="setTab('beranda')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Beranda &amp; Berita
+          </button>
+          <button class="nav-btn" data-tab="info-ppdb" onclick="setTab('info-ppdb')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            Informasi PPDB
+          </button>
+          <button class="nav-btn" data-tab="form-ppdb" onclick="setTab('form-ppdb')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Formulir Pendaftaran
+          </button>
+          <button class="nav-btn" data-tab="admin" onclick="setTab('admin')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Panel Admin/Panitia
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container" style="padding-top:1.5rem; padding-bottom:2.5rem;" id="mainContent"></main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="grid grid-3 gap-6">
+          <div>
+            <div class="font-bold" style="color:#f6e29c; font-size:1.05rem;">SMP Negeri 1 Plampang</div>
+            <p class="text-sm mt-2" style="color:#cbd5e1;">
+              Jl. Raya Lintas Sumbawa - Bima Km. 63, Kecamatan Plampang, Kabupaten Sumbawa, Nusa Tenggara Barat 84382.
+            </p>
+          </div>
+          <div>
+            <div class="font-bold mb-2" style="color:#f6e29c;">Tautan Cepat</div>
+            <div class="flex flex-col gap-1 text-sm" style="color:#cbd5e1;">
+              <a href="javascript:void(0)" onclick="setTab('beranda')">Beranda &amp; Berita Sekolah</a>
+              <a href="javascript:void(0)" onclick="setTab('info-ppdb')">Informasi &amp; Syarat PPDB</a>
+              <a href="javascript:void(0)" onclick="setTab('form-ppdb')">Formulir Pendaftaran PPDB</a>
+            </div>
+          </div>
+          <div>
+            <div class="font-bold mb-2" style="color:#f6e29c;">Kontak &amp; Pengembang</div>
+            <p class="text-sm" style="color:#cbd5e1;">Telp/WA: (0371) 21000 / 0812-3456-7890</p>
+            <p class="text-sm mt-1" style="color:#cbd5e1;">Email: humas@smpn1plampang.sch.id</p>
+            <p class="text-sm mt-2" style="color:#f6e29c; font-weight:700;">Pengembang: Ardin Yusuf</p>
+          </div>
+        </div>
+        <div class="text-center text-xs mt-6" style="border-top:1px solid rgba(255,255,255,0.12); padding-top:1rem; color:#94a3b8;">
+          &copy; 2026 SMP Negeri 1 Plampang. Seluruh Hak Cipta Dilindungi. • Pengembang: <strong>Ardin Yusuf</strong>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Judul</h3>
+        <button class="btn btn-sm" style="background:rgba(255,255,255,0.18); color:#fff;" onclick="closeModal()">Tutup</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. KONFIGURASI, LOGO SVG & UTILITAS
+       ===================================================================== */
+    const STORAGE_BERITA = 'simhumas_berita_v1';
+    const STORAGE_PPDB = 'simhumas_ppdb_v1';
+    const KATEGORI_LIST = ['Akademik', 'Kesiswaan', 'Keagamaan', 'Pengumuman', 'PPDB'];
+
+    const ACCOUNTS = [
+      { user: 'admin', pass: 'admin123', nama: 'Administrator Humas', role: 'Admin' },
+      { user: 'panitia', pass: 'ppdb2026', nama: 'Panitia PPDB 2026', role: 'Panitia PPDB' }
+    ];
+
+    const state = {
+      tab: 'beranda',
+      adminSubTab: 'berita',
+      currentUser: null,
+      newsSearch: '',
+      newsFilter: '',
+      ppdbSearch: '',
+      lastRegistered: null
+    };
+
+    function getLogoSVG(size = 44) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+        <path d="M50 4 L92 20 L86 68 L50 96 L14 68 L8 20 Z" fill="#d4af37" stroke="#fff" stroke-width="3"/>
+        <path d="M50 12 L84 25 L79 64 L50 87 L21 64 L16 25 Z" fill="#0f4c3a"/>
+        <path d="M50 25 L56 39 L71 40 L59 50 L63 64 L50 56 L37 64 L41 50 L29 40 L44 39 Z" fill="#f6e29c"/>
+        <path d="M28 67 Q50 59 72 67 L70 74 Q50 67 30 74 Z" fill="#fff"/>
+      </svg>`;
+    }
+
+    function getThumbSVG(title, bg = '#0f4c3a') {
+      const safe = String(title || 'SMPN 1 Plampang').replace(/[<>&'"]/g, '').slice(0, 38);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440">
+        <rect width="800" height="440" fill="${bg}"/>
+        <circle cx="700" cy="80" r="130" fill="rgba(212,175,55,0.22)"/>
+        <circle cx="110" cy="380" r="140" fill="rgba(255,255,255,0.06)"/>
+        <rect x="330" y="110" width="140" height="95" rx="14" fill="none" stroke="#d4af37" stroke-width="5"/>
+        <circle cx="372" cy="146" r="11" fill="#d4af37"/>
+        <polyline points="342,190 385,152 418,176 436,162 458,190" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="400" y="268" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#ffffff" text-anchor="middle">${safe}</text>
+        <text x="400" y="305" font-family="Arial,sans-serif" font-size="18" fill="#f6e29c" text-anchor="middle">SMP Negeri 1 Plampang • SIM-HUMAS</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toast(msg, isError = false) {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' error' : '');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function openModal(title, bodyHtml, footerHtml = '', isSmall = false) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      document.getElementById('modalFooter').innerHTML = footerHtml || `<button class="btn btn-outline btn-sm" onclick="closeModal()">Tutup</button>`;
+      document.getElementById('modalBox').className = 'modal' + (isSmall ? ' modal-sm' : '');
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function printHTML(html) {
+      const area = document.getElementById('printOnlyArea');
+      area.innerHTML = html;
+      window.print();
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => toast('Teks berhasil disalin untuk WhatsApp!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('Teks berhasil disalin untuk WhatsApp!');
+    }
+
+    function getKopSuratHTML() {
+      return `
+        <div class="kop-surat">
+          ${getLogoSVG(64)}
+          <div class="kop-text">
+            <div class="instansi">Pemerintah Kabupaten Sumbawa • Dinas Pendidikan dan Kebudayaan</div>
+            <div class="sekolah">SMP NEGERI 1 PLAMPANG</div>
+            <div class="alamat">Jl. Raya Lintas Sumbawa - Bima Km. 63, Kec. Plampang, Kab. Sumbawa, NTB 84382 • Email: humas@smpn1plampang.sch.id</div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       2. DATA LOKAL (LOCALSTORAGE) + SEED DATA REALISTIS
+       ===================================================================== */
+    function getBerita() {
+      const raw = localStorage.getItem(STORAGE_BERITA);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const seed = [
+        {
+          id: 'br1',
+          judul: 'Informasi Pembukaan PPDB Online SMP Negeri 1 Plampang Tahun 2026',
+          kategori: 'PPDB',
+          tanggal: '2026-12-20',
+          penulis: 'Panitia PPDB',
+          status: 'Terbit',
+          isi: 'SMP Negeri 1 Plampang secara resmi menyampaikan informasi awal Penerimaan Peserta Didik Baru (PPDB) melalui jalur Zonasi, Afirmasi, Prestasi, dan Perpindahan Tugas Orang Tua.\n\nOrang tua/wali dapat membaca persyaratan lengkap pada menu Informasi PPDB dan mengisi formulir pendaftaran langsung melalui menu Formulir Pendaftaran, lalu mencetak Bukti Pendaftaran (A4) untuk keperluan verifikasi berkas di sekolah.'
+        },
+        {
+          id: 'br2',
+          judul: 'Pembagian Rapor Semester Ganjil Berjalan Tertib dan Kondusif',
+          kategori: 'Akademik',
+          tanggal: '2026-12-19',
+          penulis: 'Tim Humas SMPN 1 Plampang',
+          status: 'Terbit',
+          isi: 'Pelaksanaan pembagian rapor hasil belajar semester ganjil di SMP Negeri 1 Plampang dihadiri antusias oleh orang tua/wali peserta didik kelas VII, VIII, dan IX.\n\nSelain penyerahan laporan hasil belajar, wali kelas juga menyampaikan perkembangan karakter, kehadiran, serta persiapan pembelajaran semester genap.'
+        },
+        {
+          id: 'br3',
+          judul: 'Tim Pramuka SMPN 1 Plampang Raih Juara Umum Tingkat Kabupaten Sumbawa',
+          kategori: 'Kesiswaan',
+          tanggal: '2026-11-28',
+          penulis: 'Waka Kesiswaan',
+          status: 'Terbit',
+          isi: 'Gugus Depan Pramuka SMP Negeri 1 Plampang berhasil menorehkan prestasi membanggakan dengan meraih Juara Umum pada Lomba Tingkat (LT) se-Kabupaten Sumbawa.\n\nKepala sekolah menyampaikan apresiasi setinggi-tingginya kepada para pembina dan peserta didik yang telah berlatih disiplin serta menjunjung sportivitas.'
+        },
+        {
+          id: 'br4',
+          judul: 'Peringatan Maulid Nabi Muhammad SAW dan Santunan Sosial Sekolah',
+          kategori: 'Keagamaan',
+          tanggal: '2026-11-10',
+          penulis: 'Tim Humas',
+          status: 'Terbit',
+          isi: 'Dalam upaya memperkuat karakter religius, keluarga besar SMP Negeri 1 Plampang menggelar peringatan Maulid Nabi Muhammad SAW yang dirangkaikan dengan tausiah dan santunan sosial bagi peserta didik.\n\nKegiatan berlangsung khidmat di halaman utama sekolah.'
+        },
+        {
+          id: 'br5',
+          judul: 'Pengumuman Jadwal Libur Semester Ganjil & Masuk Awal Semester Genap',
+          kategori: 'Pengumuman',
+          tanggal: '2026-12-21',
+          penulis: 'Admin Sekolah',
+          status: 'Terbit',
+          isi: 'Diberitahukan kepada seluruh peserta didik dan orang tua/wali bahwa libur semester ganjil dimulai pada tanggal 24 Desember 2026 sampai dengan 3 Januari 2027.\n\nKegiatan belajar mengajar semester genap kembali aktif pada hari Senin, 4 Januari 2027 pukul 07.15 WITA.'
+        }
+      ];
+      localStorage.setItem(STORAGE_BERITA, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveBeritaList(list) {
+      localStorage.setItem(STORAGE_BERITA, JSON.stringify(list));
+    }
+
+    function getPPDB() {
+      const raw = localStorage.getItem(STORAGE_PPDB);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      return [];
+    }
+
+    function savePPDBList(list) {
+      localStorage.setItem(STORAGE_PPDB, JSON.stringify(list));
+    }
+
+    function generateNoReg() {
+      const list = getPPDB();
+      const nextNum = list.length + 1;
+      return `PPDB-2026-${String(nextNum).padStart(4, '0')}`;
+    }
+
+    /* =====================================================================
+       3. NAVIGASI UTAMA
+       ===================================================================== */
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      renderTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderTab() {
+      const el = document.getElementById('mainContent');
+      if (state.tab === 'beranda') return renderBeranda(el);
+      if (state.tab === 'info-ppdb') return renderInfoPPDB(el);
+      if (state.tab === 'form-ppdb') return renderFormPPDB(el);
+      if (state.tab === 'admin') return renderAdmin(el);
+    }
+
+    /* =====================================================================
+       4. TAB 1: BERANDA & BERITA SEKOLAH
+       ===================================================================== */
+    function renderBeranda(el) {
+      const published = getBerita().filter(b => b.status === 'Terbit').sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+      const filtered = published.filter(b => {
+        const matchKat = !state.newsFilter || b.kategori === state.newsFilter;
+        const q = state.newsSearch.toLowerCase();
+        const matchQ = !q || b.judul.toLowerCase().includes(q) || b.isi.toLowerCase().includes(q);
+        return matchKat && matchQ;
+      });
+
+      el.innerHTML = `
+        <section class="hero mb-6">
+          <div class="badge badge-gold mb-2">Portal Resmi Publikasi &amp; PPDB Online</div>
+          <h1>Selamat Datang di SMP Negeri 1 Plampang</h1>
+          <p class="text-sm" style="color:#e2e8f0; max-width:720px; line-height:1.65;">
+            <em>“Assalamu’alaikum Warahmatullahi Wabarakatuh.”</em> Melalui portal ini, masyarakat, orang tua/wali, dan peserta didik dapat mengakses berita kegiatan sekolah, pengumuman resmi, informasi PPDB, serta mencetak formulir pendaftaran dengan mudah.
+          </p>
+          <div class="flex gap-2 flex-wrap mt-4">
+            <button class="btn btn-gold" onclick="setTab('form-ppdb')">Daftar PPDB Sekarang</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.35);" onclick="setTab('info-ppdb')">Lihat Syarat &amp; Jadwal PPDB</button>
+          </div>
+        </section>
+
+        <section class="grid grid-2 mb-6">
+          <div class="card" style="border-left:4px solid var(--primary);">
+            <div class="badge badge-green mb-2">VISI SEKOLAH</div>
+            <p class="text-sm font-semibold" style="color:var(--primary-dark);">
+              Terwujudnya peserta didik yang religius, unggul dalam prestasi akademik dan non-akademik, berkarakter Pancasila, serta peduli lingkungan.
+            </p>
+          </div>
+          <div class="card" style="border-left:4px solid var(--gold);">
+            <div class="badge badge-gold mb-2">MISI UTAMA</div>
+            <p class="text-sm" style="color:#334155;">
+              1. Menanamkan nilai keimanan &amp; akhlak mulia. 2. Melaksanakan pembelajaran aktif dan literasi digital. 3. Mengembangkan potensi bakat melalui ekstrakurikuler. 4. Mewujudkan keterbukaan informasi sekolah yang modern.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>Berita &amp; Pengumuman Terbaru</h2>
+            <span class="badge badge-slate">${filtered.length} Publikasi</span>
+          </div>
+
+          <div class="card mb-4 flex gap-3 flex-wrap items-center">
+            <input type="text" class="form-control" style="max-width:340px;" placeholder="Cari judul atau isi berita..." value="${esc(state.newsSearch)}" oninput="state.newsSearch=this.value; renderBeranda(document.getElementById('mainContent'))" />
+            <select class="form-control" style="max-width:240px;" onchange="state.newsFilter=this.value; renderBeranda(document.getElementById('mainContent'))">
+              <option value="">Semua Kategori</option>
+              ${KATEGORI_LIST.map(k => `<option value="${k}" ${state.newsFilter===k?'selected':''}>${k}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-3">
+            ${filtered.map(b => `
+              <article class="card card-hover flex flex-col" onclick="openBeritaDetail('${b.id}')">
+                <img src="${getThumbSVG(b.judul)}" alt="${esc(b.judul)}" class="news-thumb mb-3" />
+                <div class="flex justify-between items-center gap-2 mb-2">
+                  <span class="badge ${b.kategori==='PPDB'?'badge-gold':'badge-green'}">${esc(b.kategori)}</span>
+                  <span class="text-xs text-muted">${esc(b.tanggal)}</span>
+                </div>
+                <h3 class="font-bold mb-2" style="font-size:0.98rem; color:var(--primary-dark);">${esc(b.judul)}</h3>
+                <p class="text-sm text-muted mb-3" style="flex:1;">${esc(b.isi.slice(0, 115))}...</p>
+                <div class="text-xs font-bold" style="color:var(--primary);">Baca Selengkapnya →</div>
+              </article>
+            `).join('') || '<div class="card text-muted">Belum ada berita sesuai pencarian.</div>'}
+          </div>
+        </section>
+      `;
+    }
+
+    function openBeritaDetail(id) {
+      const b = getBerita().find(x => x.id === id);
+      if (!b) return;
+      const waText = `*INFO SMP NEGERI 1 PLAMPANG*\n\n*${b.judul}*\nKategori: ${b.kategori} | Tanggal: ${b.tanggal}\n\n${b.isi}\n\n— Tim Humas SMP Negeri 1 Plampang`;
+
+      openModal(
+        b.judul,
+        `
+          <img src="${getThumbSVG(b.judul)}" alt="${esc(b.judul)}" style="width:100%; max-height:260px; object-fit:cover; border-radius:8px;" class="mb-3" />
+          <div class="flex gap-2 flex-wrap mb-3">
+            <span class="badge badge-green">${esc(b.kategori)}</span>
+            <span class="badge badge-slate">Tanggal: ${esc(b.tanggal)}</span>
+            <span class="badge badge-gold">Penulis: ${esc(b.penulis)}</span>
+          </div>
+          <div class="text-sm" style="white-space:pre-line; line-height:1.75; color:#1e293b;">${esc(b.isi)}</div>
+        `,
+        `
+          <button class="btn btn-gold btn-sm" onclick='copyText(${JSON.stringify(waText)})'>Salin Teks WhatsApp</button>
+          <button class="btn btn-primary btn-sm" onclick='printBerita(${JSON.stringify(b.id)})'>Cetak Berita (PDF)</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">Tutup</button>
+        `
+      );
+    }
+
+    function printBerita(id) {
+      const b = getBerita().find(x => x.id === id);
+      if (!b) return;
+      printHTML(`
+        <div class="print-sheet">
+          ${getKopSuratHTML()}
+          <div class="text-xs text-muted mb-2">Kategori: ${esc(b.kategori)} | Tanggal Publikasi: ${esc(b.tanggal)} | Penulis: ${esc(b.penulis)}</div>
+          <h1 style="font-size:1.35rem; color:#0f4c3a; margin-bottom:1rem;">${esc(b.judul)}</h1>
+          <div style="white-space:pre-line; font-size:0.95rem; line-height:1.75; text-align:justify;">${esc(b.isi)}</div>
+          <div style="margin-top:2rem; font-size:0.8rem; color:#475569; border-top:1px solid #cbd5e1; padding-top:0.5rem;">
+            Dicetak dari Portal SIM-HUMAS &amp; PPDB Online SMP Negeri 1 Plampang
+          </div>
+        </div>
+      `);
+    }
+
+    /* =====================================================================
+       5. TAB 2: INFORMASI PPDB
+       ===================================================================== */
+    function getInfoPPDBContentHTML() {
+      return `
+        <div class="grid grid-2 mb-4">
+          <div class="card" style="box-shadow:none; background:#f8fafc;">
+            <h3 class="font-bold mb-2" style="color:var(--primary);">Jadwal Pendaftaran</h3>
+            <ul class="text-sm" style="padding-left:1.2rem; line-height:1.8;">
+              <li><strong>Pendaftaran Online/Offline:</strong> 15 – 24 Juni 2026</li>
+              <li><strong>Verifikasi Berkas Fisik:</strong> 25 – 27 Juni 2026</li>
+              <li><strong>Pengumuman Kelulusan:</strong> 30 Juni 2026</li>
+              <li><strong>Daftar Ulang:</strong> 1 – 3 Juli 2026</li>
+            </ul>
+          </div>
+          <div class="card" style="box-shadow:none; background:#f8fafc;">
+            <h3 class="font-bold mb-2" style="color:var(--primary);">Persyaratan Berkas</h3>
+            <ul class="text-sm" style="padding-left:1.2rem; line-height:1.8;">
+              <li>Fotokopi Ijazah / SKL SD/MI yang dilegalisir (2 lembar)</li>
+              <li>Fotokopi Kartu Keluarga (KK) &amp; Akta Kelahiran (2 lembar)</li>
+              <li>Pas foto terbaru ukuran 3×4 (3 lembar)</li>
+              <li>Sertifikat prestasi (khusus Jalur Prestasi)</li>
+              <li>Kartu PKH/KIP/KKS (khusus Jalur Afirmasi)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="font-bold mb-2" style="color:var(--primary);">Jalur Penerimaan Peserta Didik Baru</h3>
+        <div class="grid grid-4 mb-4">
+          <div class="card" style="box-shadow:none; border-left:4px solid var(--primary);"><div class="font-bold text-sm">Zonasi</div><div class="font-bold" style="font-size:1.3rem; color:var(--primary);">50%</div><div class="text-xs text-muted">Domisili terdekat sekolah</div></div>
+          <div class="card" style="box-shadow:none; border-left:4px solid var(--gold);"><div class="font-bold text-sm">Prestasi</div><div class="font-bold" style="font-size:1.3rem; color:var(--gold-dark);">30%</div><div class="text-xs text-muted">Akademik &amp; Non-akademik</div></div>
+          <div class="card" style="box-shadow:none; border-left:4px solid var(--primary);"><div class="font-bold text-sm">Afirmasi</div><div class="font-bold" style="font-size:1.3rem; color:var(--primary);">15%</div><div class="text-xs text-muted">Keluarga kurang mampu</div></div>
+          <div class="card" style="box-shadow:none; border-left:4px solid var(--gold);"><div class="font-bold text-sm">Perpindahan Tugas</div><div class="font-bold" style="font-size:1.3rem; color:var(--gold-dark);">5%</div><div class="text-xs text-muted">Surat tugas orang tua</div></div>
+        </div>
+
+        <h3 class="font-bold mb-2" style="color:var(--primary);">Alur Pendaftaran (4 Langkah Mudah)</h3>
+        <div class="grid grid-4 mb-4">
+          <div class="step-card"><div class="step-num">1</div><div class="font-bold text-sm">Isi Formulir</div><p class="text-xs text-muted mt-1">Isi formulir PPDB online atau cetak formulir kosong manual.</p></div>
+          <div class="step-card"><div class="step-num">2</div><div class="font-bold text-sm">Cetak Bukti</div><p class="text-xs text-muted mt-1">Unduh/cetak Bukti Pendaftaran (A4) berisi Nomor Registrasi.</p></div>
+          <div class="step-card"><div class="step-num">3</div><div class="font-bold text-sm">Verifikasi Berkas</div><p class="text-xs text-muted mt-1">Serahkan bukti pendaftaran &amp; berkas syarat ke Panitia PPDB.</p></div>
+          <div class="step-card"><div class="step-num">4</div><div class="font-bold text-sm">Pengumuman</div><p class="text-xs text-muted mt-1">Pantau hasil seleksi dan lakukan daftar ulang sesuai jadwal.</p></div>
+        </div>
+
+        <div class="card" style="background:var(--primary-soft); border-color:#a7f3d0; box-shadow:none;">
+          <div class="font-bold text-sm" style="color:var(--primary);">Kontak Panitia PPDB Resmi</div>
+          <p class="text-sm mt-1">Sekretariat PPDB SMP Negeri 1 Plampang • Telp/WA: <strong>(0371) 21000 / 0812-3456-7890</strong> • Email: humas@smpn1plampang.sch.id</p>
+        </div>
+      `;
+    }
+
+    function renderInfoPPDB(el) {
+      el.innerHTML = `
+        <div class="section-title">
+          <h2>Informasi &amp; Persyaratan PPDB</h2>
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-primary btn-sm" onclick="printInfoPPDB()">Cetak Info &amp; Syarat PPDB (PDF)</button>
+            <button class="btn btn-gold btn-sm" onclick="setTab('form-ppdb')">Isi Formulir Sekarang →</button>
+          </div>
+        </div>
+        <div class="card">${getInfoPPDBContentHTML()}</div>
+      `;
+    }
+
+    function printInfoPPDB() {
+      printHTML(`
+        <div class="print-sheet">
+          ${getKopSuratHTML()}
+          <h2 class="text-center" style="color:#0f4c3a; margin-bottom:1rem; font-size:1.2rem;">INFORMASI &amp; PERSYARATAN PPDB TAHUN 2026</h2>
+          ${getInfoPPDBContentHTML()}
+        </div>
+      `);
+    }
+
+    /* =====================================================================
+       6. TAB 3: FORMULIR PENDAFTARAN PPDB ONLINE
+       ===================================================================== */
+    function renderFormPPDB(el) {
+      if (state.lastRegistered) {
+        const d = state.lastRegistered;
+        el.innerHTML = `
+          <div class="section-title">
+            <h2>Bukti Pendaftaran PPDB Berhasil</h2>
+            <div class="flex gap-2 flex-wrap">
+              <button class="btn btn-primary btn-sm" onclick="printBuktiPPDB(state.lastRegistered)">Cetak Bukti Pendaftaran (A4)</button>
+              <button class="btn btn-outline btn-sm" onclick="state.lastRegistered=null; renderFormPPDB(document.getElementById('mainContent'))">Daftar Siswa Baru Lainnya</button>
+            </div>
+          </div>
+          <div class="print-sheet">
+            ${getBuktiHTML(d)}
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="section-title">
+          <h2>Formulir Pendaftaran PPDB Online</h2>
+          <button class="btn btn-outline btn-sm" onclick="printFormulirKosong()">Cetak Formulir Kosong (Isi Manual)</button>
+        </div>
+
+        <div class="card">
+          <p class="text-sm text-muted mb-4">
+            Silakan lengkapi data calon peserta didik dengan benar. Setelah dikirim, sistem akan menerbitkan <strong>Nomor Registrasi Unik</strong> dan <strong>Bukti Pendaftaran (A4)</strong> yang siap dicetak/disimpan sebagai PDF.
+          </p>
+          <form onsubmit="submitPPDB(event)">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap Calon Siswa <span class="req">*</span></label>
+                <input type="text" id="pNama" class="form-control" required placeholder="Sesuai Akta/Ijazah SD/MI" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">NISN <span class="req">*</span></label>
+                <input type="text" id="pNisn" class="form-control" required placeholder="10 digit angka NISN" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jenis Kelamin <span class="req">*</span></label>
+                <select id="pJk" class="form-control" required>
+                  <option value="">-- Pilih --</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jalur Pendaftaran <span class="req">*</span></label>
+                <select id="pJalur" class="form-control" required>
+                  <option value="">-- Pilih Jalur --</option>
+                  <option value="Zonasi">Zonasi</option>
+                  <option value="Afirmasi">Afirmasi</option>
+                  <option value="Prestasi">Prestasi</option>
+                  <option value="Perpindahan Tugas">Perpindahan Tugas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tempat Lahir <span class="req">*</span></label>
+                <input type="text" id="pTmpLahir" class="form-control" required placeholder="Contoh: Sumbawa" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tanggal Lahir <span class="req">*</span></label>
+                <input type="date" id="pTglLahir" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Asal Sekolah (SD/MI) <span class="req">*</span></label>
+                <input type="text" id="pAsal" class="form-control" required placeholder="Contoh: SDN 1 Plampang" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nama Orang Tua / Wali <span class="req">*</span></label>
+                <input type="text" id="pOrtu" class="form-control" required placeholder="Nama Ayah/Ibu/Wali" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">No. HP / WhatsApp Aktif <span class="req">*</span></label>
+                <input type="tel" id="pHp" class="form-control" required placeholder="Contoh: 0812xxxxxxxx" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Alamat Lengkap <span class="req">*</span></label>
+              <textarea id="pAlamat" class="form-control" required placeholder="Dusun/RT/RW, Desa, Kecamatan..."></textarea>
+            </div>
+            <div class="flex gap-2 flex-wrap mt-2">
+              <button type="submit" class="btn btn-primary">Kirim Pendaftaran &amp; Terbitkan Bukti</button>
+              <button type="reset" class="btn btn-outline">Reset Isian</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function submitPPDB(e) {
+      e.preventDefault();
+      const record = {
+        noReg: generateNoReg(),
+        waktuDaftar: new Date().toISOString().slice(0, 10),
+        nama: document.getElementById('pNama').value.trim(),
+        nisn: document.getElementById('pNisn').value.trim(),
+        jk: document.getElementById('pJk').value,
+        tempatLahir: document.getElementById('pTmpLahir').value.trim(),
+        tglLahir: document.getElementById('pTglLahir').value,
+        asalSekolah: document.getElementById('pAsal').value.trim(),
+        jalur: document.getElementById('pJalur').value,
+        namaOrtu: document.getElementById('pOrtu').value.trim(),
+        hp: document.getElementById('pHp').value.trim(),
+        alamat: document.getElementById('pAlamat').value.trim()
+      };
+      const list = getPPDB();
+      list.push(record);
+      savePPDBList(list);
+      state.lastRegistered = record;
+      toast(`Pendaftaran berhasil! Nomor Registrasi: ${record.noReg}`);
+      renderFormPPDB(document.getElementById('mainContent'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getBuktiHTML(d) {
+      return `
+        ${getKopSuratHTML()}
+        <h2 class="text-center" style="color:#0f4c3a; font-size:1.15rem; margin-bottom:0.75rem;">BUKTI PENDAFTARAN PESERTA DIDIK BARU (PPDB)</h2>
+        <div class="reg-box">
+          <div class="text-xs text-muted">NOMOR REGISTRASI PENDAFTARAN</div>
+          <div class="reg-code">${esc(d.noReg)}</div>
+          <div class="text-xs text-muted">Tanggal Pendaftaran: ${esc(d.waktuDaftar)}</div>
+        </div>
+        <table class="data-table">
+          <tr><td class="lbl">Nama Lengkap</td><td><strong>${esc(d.nama)}</strong></td></tr>
+          <tr><td class="lbl">NISN</td><td>${esc(d.nisn)}</td></tr>
+          <tr><td class="lbl">Jenis Kelamin</td><td>${esc(d.jk)}</td></tr>
+          <tr><td class="lbl">Tempat, Tanggal Lahir</td><td>${esc(d.tempatLahir)}, ${esc(d.tglLahir)}</td></tr>
+          <tr><td class="lbl">Asal Sekolah (SD/MI)</td><td>${esc(d.asalSekolah)}</td></tr>
+          <tr><td class="lbl">Jalur Pendaftaran</td><td><strong>${esc(d.jalur)}</strong></td></tr>
+          <tr><td class="lbl">Nama Orang Tua / Wali</td><td>${esc(d.namaOrtu)}</td></tr>
+          <tr><td class="lbl">No. HP / WhatsApp Aktif</td><td>${esc(d.hp)}</td></tr>
+          <tr><td class="lbl">Alamat Lengkap</td><td>${esc(d.alamat)}</td></tr>
+        </table>
+        <div style="font-size:0.78rem; color:#334155; background:#f8fafc; border:1px solid #cbd5e1; padding:0.65rem;">
+          <strong>Catatan Verifikasi:</strong> Harap membawa bukti pendaftaran ini beserta fotokopi Ijazah/SKL, KK, Akta Kelahiran, dan pas foto 3×4 (3 lembar) ke Sekretariat Panitia PPDB SMP Negeri 1 Plampang sesuai jadwal verifikasi berkas.
+        </div>
+        <div class="sign-grid">
+          <div>Orang Tua / Wali Calon Siswa,<div class="sign-space"></div>( ${esc(d.namaOrtu)} )</div>
+          <div>Plampang, ${esc(d.waktuDaftar)}<br/>Panitia PPDB SMP Negeri 1 Plampang,<div class="sign-space"></div>( ___________________________ )</div>
+        </div>
+      `;
+    }
+
+    function printBuktiPPDB(d) {
+      printHTML(`<div class="print-sheet">${getBuktiHTML(d)}</div>`);
+    }
+
+    function printFormulirKosong() {
+      printHTML(`
+        <div class="print-sheet">
+          ${getKopSuratHTML()}
+          <h2 class="text-center" style="color:#0f4c3a; font-size:1.15rem; margin-bottom:0.5rem;">FORMULIR PENDAFTARAN PESERTA DIDIK BARU (PPDB)</h2>
+          <p class="text-center text-xs text-muted mb-4">Silakan isi dengan huruf balok menggunakan pulpen tinta hitam/biru</p>
+          <table class="data-table">
+            <tr><td class="lbl">No. Registrasi (Diisi Panitia)</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">Nama Lengkap Calon Siswa</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">NISN</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">Jenis Kelamin</td><td style="height:30px;">[ &nbsp; ] Laki-laki &nbsp;&nbsp;&nbsp; [ &nbsp; ] Perempuan</td></tr>
+            <tr><td class="lbl">Tempat, Tanggal Lahir</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">Asal Sekolah (SD/MI)</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">Jalur Pendaftaran</td><td style="height:30px;">[ &nbsp; ] Zonasi &nbsp; [ &nbsp; ] Afirmasi &nbsp; [ &nbsp; ] Prestasi &nbsp; [ &nbsp; ] Perpindahan</td></tr>
+            <tr><td class="lbl">Nama Orang Tua / Wali</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">No. HP / WhatsApp Aktif</td><td style="height:30px;"></td></tr>
+            <tr><td class="lbl">Alamat Lengkap</td><td style="height:56px;"></td></tr>
+          </table>
+          <div class="sign-grid">
+            <div>Orang Tua / Wali Calon Siswa,<div class="sign-space"></div>( ___________________________ )</div>
+            <div>Plampang, .............................. 2026<br/>Panitia PPDB,<div class="sign-space"></div>( ___________________________ )</div>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =====================================================================
+       7. TAB 4: PANEL ADMIN / PANITIA (LOGIN)
+       ===================================================================== */
+    function renderAdmin(el) {
+      if (!state.currentUser) {
+        el.innerHTML = `
+          <div class="card" style="max-width:440px; margin:1.5rem auto;">
+            <div class="text-center mb-4">
+              ${getLogoSVG(54)}
+              <h2 class="font-bold mt-2" style="color:var(--primary);">Login Admin &amp; Panitia</h2>
+              <p class="text-xs text-muted">Masuk untuk mengelola berita sekolah dan rekap pendaftar PPDB.</p>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+              <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" id="admUser" class="form-control" required placeholder="Masukkan username" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" id="admPass" class="form-control" required placeholder="Masukkan password" />
+              </div>
+              <button type="submit" class="btn btn-primary w-full mt-2">Masuk Panel</button>
+            </form>
+            <div class="card mt-4" style="box-shadow:none; background:#f8fafc; padding:0.75rem; font-size:0.78rem;">
+              <strong>Akun Demo:</strong><br/>
+              • Admin: <code>admin</code> / <code>admin123</code><br/>
+              • Panitia PPDB: <code>panitia</code> / <code>ppdb2026</code>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      el.innerHTML = `
+        <div class="section-title">
+          <h2>Panel Admin / Panitia</h2>
+          <div class="flex items-center gap-2">
+            <span class="badge badge-green">${esc(state.currentUser.nama)} (${esc(state.currentUser.role)})</span>
+            <button class="btn btn-outline btn-sm" onclick="state.currentUser=null; toast('Berhasil keluar.'); renderAdmin(document.getElementById('mainContent'))">Keluar</button>
+          </div>
+        </div>
+        <div class="subtabs">
+          <button class="subtab-btn ${state.adminSubTab==='berita'?'active':''}" onclick="state.adminSubTab='berita'; renderAdmin(document.getElementById('mainContent'))">Kelola Berita</button>
+          <button class="subtab-btn ${state.adminSubTab==='rekap'?'active':''}" onclick="state.adminSubTab='rekap'; renderAdmin(document.getElementById('mainContent'))">Rekap Pendaftar PPDB</button>
+          <button class="subtab-btn ${state.adminSubTab==='backup'?'active':''}" onclick="state.adminSubTab='backup'; renderAdmin(document.getElementById('mainContent'))">Ekspor / Backup JSON</button>
+        </div>
+        <div id="adminSubContent"></div>
+      `;
+
+      const sub = document.getElementById('adminSubContent');
+      if (state.adminSubTab === 'berita') renderAdminBerita(sub);
+      if (state.adminSubTab === 'rekap') renderAdminRekapPPDB(sub);
+      if (state.adminSubTab === 'backup') renderAdminBackup(sub);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('admUser').value.trim();
+      const p = document.getElementById('admPass').value.trim();
+      const found = ACCOUNTS.find(a => a.user === u && a.pass === p);
+      if (!found) return toast('Username atau password salah!', true);
+      state.currentUser = found;
+      toast(`Selamat datang, ${found.nama}!`);
+      renderAdmin(document.getElementById('mainContent'));
+    }
+
+    /* --- 7.1 KELOLA BERITA --- */
+    function renderAdminBerita(el) {
+      const list = getBerita().sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+      el.innerHTML = `
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+          <p class="text-sm text-muted">Berita berstatus <strong>Terbit</strong> otomatis langsung tampil di halaman Beranda publik.</p>
+          <button class="btn btn-primary btn-sm" onclick="openBeritaForm()">+ Tambah Berita Baru</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Judul Berita</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>
+              ${list.map(b => `
+                <tr>
+                  <td><strong>${esc(b.judul)}</strong><div class="text-xs text-muted">Penulis: ${esc(b.penulis)}</div></td>
+                  <td><span class="badge badge-slate">${esc(b.kategori)}</span></td>
+                  <td>${esc(b.tanggal)}</td>
+                  <td><span class="badge ${b.status==='Terbit'?'badge-green':'badge-gold'}">${esc(b.status)}</span></td>
+                  <td>
+                    <div class="flex gap-1">
+                      <button class="btn btn-outline btn-sm" onclick="openBeritaForm('${b.id}')">Edit</button>
+                      <button class="btn btn-danger btn-sm" onclick="deleteBerita('${b.id}')">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('') || '<tr><td colspan="5" class="text-center text-muted">Belum ada berita.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openBeritaForm(id = null) {
+      const item = id
+        ? getBerita().find(x => x.id === id)
+        : { id: '', judul: '', kategori: KATEGORI_LIST[0], tanggal: new Date().toISOString().slice(0, 10), penulis: state.currentUser.nama, status: 'Terbit', isi: '' };
+
+      openModal(
+        id ? 'Edit Berita' : 'Tambah Berita Baru',
+        `
+          <input type="hidden" id="bfId" value="${esc(item.id)}" />
+          <div class="form-group"><label class="form-label">Judul Berita</label><input id="bfJudul" class="form-control" value="${esc(item.judul)}" required /></div>
+          <div class="grid grid-2">
+            <div class="form-group"><label class="form-label">Kategori</label><select id="bfKat" class="form-control">${KATEGORI_LIST.map(k => `<option ${item.kategori===k?'selected':''}>${k}</option>`).join('')}</select></div>
+            <div class="form-group"><label class="form-label">Tanggal</label><input type="date" id="bfTgl" class="form-control" value="${esc(item.tanggal)}" /></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group"><label class="form-label">Penulis</label><input id="bfPenulis" class="form-control" value="${esc(item.penulis)}" /></div>
+            <div class="form-group"><label class="form-label">Status Publikasi</label><select id="bfStatus" class="form-control"><option ${item.status==='Terbit'?'selected':''}>Terbit</option><option ${item.status==='Draft'?'selected':''}>Draft</option></select></div>
+          </div>
+          <div class="form-group"><label class="form-label">Isi Berita</label><textarea id="bfIsi" class="form-control" style="min-height:140px;" required>${esc(item.isi)}</textarea></div>
+        `,
+        `<button class="btn btn-outline btn-sm" onclick="closeModal()">Batal</button><button class="btn btn-primary btn-sm" onclick="saveBeritaForm()">Simpan Berita</button>`
+      );
+    }
+
+    function saveBeritaForm() {
+      const id = document.getElementById('bfId').value || ('br_' + Date.now());
+      const judul = document.getElementById('bfJudul').value.trim();
+      const isi = document.getElementById('bfIsi').value.trim();
+      if (!judul || !isi) return toast('Judul dan isi berita wajib diisi!', true);
+
+      const list = getBerita();
+      const data = {
+        id,
+        judul,
+        kategori: document.getElementById('bfKat').value,
+        tanggal: document.getElementById('bfTgl').value,
+        penulis: document.getElementById('bfPenulis').value.trim(),
+        status: document.getElementById('bfStatus').value,
+        isi
+      };
+      const idx = list.findIndex(x => x.id === id);
+      if (idx >= 0) list[idx] = data; else list.push(data);
+      saveBeritaList(list);
+      closeModal();
+      toast('Berita berhasil disimpan.');
+      renderAdminBerita(document.getElementById('adminSubContent'));
+    }
+
+    function deleteBerita(id) {
+      if (!confirm('Hapus berita ini?')) return;
+      saveBeritaList(getBerita().filter(x => x.id !== id));
+      toast('Berita dihapus.');
+      renderAdminBerita(document.getElementById('adminSubContent'));
+    }
+
+    /* --- 7.2 REKAP PENDAFTAR PPDB --- */
+    function renderAdminRekapPPDB(el) {
+      const all = getPPDB();
+      const q = state.ppdbSearch.toLowerCase();
+      const filtered = all.filter(p => !q || p.nama.toLowerCase().includes(q) || p.noReg.toLowerCase().includes(q) || p.asalSekolah.toLowerCase().includes(q));
+
+      el.innerHTML = `
+        <div class="flex justify-between items-center flex-wrap gap-2 mb-4">
+          <input type="text" class="form-control" style="max-width:300px;" placeholder="Cari nama, no. reg, asal SD/MI..." value="${esc(state.ppdbSearch)}" oninput="state.ppdbSearch=this.value; renderAdminRekapPPDB(document.getElementById('adminSubContent'))" />
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-gold btn-sm" onclick="exportPPDBCSV()">Ekspor CSV (Excel)</button>
+            <button class="btn btn-primary btn-sm" onclick="printRekapPPDB()">Cetak Rekap PDF</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No. Registrasi</th><th>Nama &amp; NISN</th><th>Asal SD/MI</th><th>Jalur</th><th>Kontak Ortu</th><th>Aksi</th></tr></thead>
+            <tbody>
+              ${filtered.map(p => `
+                <tr>
+                  <td><strong>${esc(p.noReg)}</strong><div class="text-xs text-muted">${esc(p.waktuDaftar)}</div></td>
+                  <td><strong>${esc(p.nama)}</strong><div class="text-xs text-muted">NISN: ${esc(p.nisn)} • ${esc(p.jk)}</div></td>
+                  <td>${esc(p.asalSekolah)}</td>
+                  <td><span class="badge badge-green">${esc(p.jalur)}</span></td>
+                  <td>${esc(p.namaOrtu)}<div class="text-xs text-muted">${esc(p.hp)}</div></td>
+                  <td>
+                    <div class="flex gap-1">
+                      <button class="btn btn-outline btn-sm" onclick='printBuktiPPDB(${JSON.stringify(p)})'>Cetak</button>
+                      <button class="btn btn-danger btn-sm" onclick="deletePPDB('${p.noReg}')">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('') || '<tr><td colspan="6" class="text-center text-muted">Belum ada pendaftar PPDB.</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function deletePPDB(noReg) {
+      if (!confirm(`Hapus data pendaftar ${noReg}?`)) return;
+      savePPDBList(getPPDB().filter(p => p.noReg !== noReg));
+      toast('Data pendaftar dihapus.');
+      renderAdminRekapPPDB(document.getElementById('adminSubContent'));
+    }
+
+    function exportPPDBCSV() {
+      const list = getPPDB();
+      if (!list.length) return toast('Belum ada data pendaftar untuk diekspor.', true);
+      const header = ['No Registrasi', 'Tanggal Daftar', 'Nama Lengkap', 'NISN', 'Jenis Kelamin', 'Tempat Lahir', 'Tanggal Lahir', 'Asal Sekolah', 'Jalur', 'Nama Orang Tua', 'No HP', 'Alamat'];
+      const rows = list.map(p => [p.noReg, p.waktuDaftar, p.nama, p.nisn, p.jk, p.tempatLahir, p.tglLahir, p.asalSekolah, p.jalur, p.namaOrtu, p.hp, p.alamat].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [header.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rekap_ppdb_smpn1_plampang_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('File CSV (Excel) berhasil diunduh!');
+    }
+
+    function printRekapPPDB() {
+      const list = getPPDB();
+      printHTML(`
+        <div class="print-sheet">
+          ${getKopSuratHTML()}
+          <h2 class="text-center" style="color:#0f4c3a; font-size:1.15rem; margin-bottom:0.75rem;">REKAPITULASI PENDAFTAR PPDB TAHUN 2026</h2>
+          <table class="data-table">
+            <tr style="background:#f1f5f9; font-weight:bold;">
+              <td>No</td><td>No. Reg</td><td>Nama Lengkap</td><td>NISN</td><td>Asal SD/MI</td><td>Jalur</td><td>No. HP</td>
+            </tr>
+            ${list.map((p, i) => `<tr><td>${i+1}</td><td>${esc(p.noReg)}</td><td>${esc(p.nama)}</td><td>${esc(p.nisn)}</td><td>${esc(p.asalSekolah)}</td><td>${esc(p.jalur)}</td><td>${esc(p.hp)}</td></tr>`).join('') || '<tr><td colspan="7" class="text-center">Belum ada data pendaftar.</td></tr>'}
+          </table>
+          <div style="text-align:right; font-size:0.85rem; margin-top:2rem;">Plampang, ${new Date().toISOString().slice(0,10)}<br/>Ketua Panitia PPDB,<br/><br/><br/>( ___________________________ )</div>
+        </div>
+      `);
+    }
+
+    /* --- 7.3 EKSPOR / BACKUP JSON --- */
+    function renderAdminBackup(el) {
+      el.innerHTML = `
+        <div class="card">
+          <h3 class="font-bold mb-2" style="color:var(--primary);">Ekspor &amp; Cadangan Data JSON</h3>
+          <p class="text-sm text-muted mb-4">Unduh seluruh data berita dan pendaftar PPDB dalam format JSON untuk cadangan atau sinkronisasi antar-perangkat operator.</p>
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-gold" onclick="downloadBackupJSON('berita')">Unduh JSON Berita</button>
+            <button class="btn btn-primary" onclick="downloadBackupJSON('semua')">Unduh Backup Lengkap (Berita + PPDB)</button>
+            <label class="btn btn-outline" style="cursor:pointer;">Pulihkan dari JSON <input type="file" accept=".json" style="display:none;" onchange="restoreBackupJSON(event)" /></label>
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadBackupJSON(mode) {
+      const data = mode === 'berita'
+        ? { berita: getBerita() }
+        : { berita: getBerita(), ppdb: getPPDB(), exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `simhumas_${mode}_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('File JSON berhasil diunduh!');
+    }
+
+    async function restoreBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed.berita)) saveBeritaList(parsed.berita);
+        if (Array.isArray(parsed.ppdb)) savePPDBList(parsed.ppdb);
+        toast('Data berhasil dipulihkan dari JSON!');
+      } catch (err) {
+        toast('File JSON tidak valid!', true);
+      }
+    }
+
+    /* =====================================================================
+       8. INISIALISASI
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('headerLogo').innerHTML = getLogoSVG(46);
+      setTab('beranda');
+    });
+  </script>
+</body>
+</html>
