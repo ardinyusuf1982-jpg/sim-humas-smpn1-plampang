@@ -437,12 +437,26 @@
 
     #printOnlyArea { display: none; }
     @media print {
-      body { background: #fff !important; }
-      #appShell, .modal-backdrop, .toast-wrap, .no-print { display: none !important; }
-      #printOnlyArea { display: block !important; width: 100%; }
-      .print-sheet { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
-      @page { size: A4 portrait; margin: 1.2cm; }
-    }
+  body { background: #fff !important; }
+  #appShell, .modal-backdrop, .toast-wrap, .no-print { display: none !important; }
+  #printOnlyArea { display: block !important; width: 100%; }
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .kop-surat { padding-bottom: 0.45rem; margin-bottom: 0.55rem; }
+  .kop-text .sekolah { font-size: 1.15rem; }
+  .reg-box { padding: 0.4rem 0.75rem; margin-bottom: 0.55rem; }
+  .reg-code { font-size: 1.08rem; }
+  .print-sec-title { margin: 0.45rem 0 0.2rem; font-size: 0.8rem; }
+  .data-table { margin-bottom: 0.35rem; }
+  .data-table td { padding: 0.24rem 0.5rem; font-size: 0.78rem; line-height: 1.25; }
+  .sign-grid { margin-top: 0.75rem; font-size: 0.8rem; }
+  .sign-space { height: 38px; }
+  @page { size: A4 portrait; margin: 0.7cm 0.9cm; }
+}
   </style>
 </head>
 <body>
